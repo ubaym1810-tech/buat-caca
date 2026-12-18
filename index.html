@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Caca Cantik</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  height:100vh;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:Arial,sans-serif;
+  color:white;
+  background:linear-gradient(
+    -45deg,#12051d,#4b123d,#170d36,#7b2455
+  );
+  background-size:400% 400%;
+  animation:bg 10s infinite alternate;
+}
+
+@keyframes bg{
+  0%{background-position:0% 50%}
+  100%{background-position:100% 50%}
+}
+
+.container{
+  text-align:center;
+  padding:25px;
+  width:90%;
+  max-width:500px;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:25px;
+  backdrop-filter:blur(15px);
+  box-shadow:0 0 40px #ff4da655;
+  animation:zoom 1.5s ease;
+}
+
+@keyframes zoom{
+  from{opacity:0;transform:scale(.5)}
+  to{opacity:1;transform:scale(1)}
+}
+
+h1{
+  font-size:27px;
+  color:#ffb9e5;
+  text-shadow:0 0 15px #ff4da6;
+  margin-bottom:12px;
+}
+
+.creator{
+  color:#ddd;
+  font-size:14px;
+  letter-spacing:2px;
+  margin-bottom:35px;
+}
+
+#message{
+  font-size:23px;
+  line-height:1.8;
+  font-weight:bold;
+  min-height:150px;
+  text-shadow:0 0 15px #ff80c8;
+}
+
+button{
+  margin-top:25px;
+  padding:13px 30px;
+  border:none;
+  border-radius:30px;
+  color:white;
+  font-size:16px;
+  background:linear-gradient(90deg,#ff399b,#a52cff);
+  box-shadow:0 0 20px #ff399b;
+  cursor:pointer;
+}
+
+.heart{
+  position:absolute;
+  bottom:-30px;
+  animation:fly linear forwards;
+  pointer-events:none;
+}
+
+@keyframes fly{
+  0%{transform:translateY(0) rotate(0);opacity:0}
+  20%{opacity:1}
+  100%{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+
+.footer{
+  margin-top:25px;
+  font-size:12px;
+  color:#ffc8e8;
+  letter-spacing:2px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>💗 Untuk Caca Cantik 🤭</h1>
+
+  <div class="creator">
+    CIPTAAN : BAY KECE 😎
+  </div>
+
+  <div id="message"></div>
+
+  <button onclick="startAnimation()">
+    💌 Buka Pesan
+  </button>
+
+  <div class="footer">
+    MADE WITH LOVE ✨
+  </div>
+
+</div>
+
+<script>
+const messages = [
+  "Hay Caca imut 😫",
+  "Kamu itu cantik 🤭",
+  "Manis 😫",
+  "Lucu 😆",
+  "Jangan lupa senyum yaa! 💗"
+];
+
+let running = false;
+
+const sleep = (ms) => {
+  return new Promise(resolve=>setTimeout(resolve,ms));
+}
+
+async function startAnimation(){
+  if(running) return;
+  running = true;
+
+  const box = document.getElementById("message");
+  const btn = document.querySelector("button");
+
+  btn.style.display="none";
+  box.innerHTML="";
+
+  for(let i=0;i<messages.length;i++){
+    let text=messages[i];
+    box.innerHTML="";
+
+    for(let j=0;j<text.length;j++){
+      box.innerHTML+=text[j];
+      await sleep(90);
+    }
+
+    await sleep(1200);
+  }
+
+  btn.innerHTML="💗 Ulangi";
+  btn.style.display="inline-block";
+  running=false;
+}
+
+function createHeart(){
+  const heart=document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML=["💗","💕","💖","✨","🌸"][
+    Math.floor(Math.random()*5)
+  ];
+
+  heart.style.left=Math.random()*100+"%";
+  heart.style.fontSize=(15+Math.random()*20)+"px";
+  heart.style.animationDuration=(4+Math.random()*5)+"s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(()=>heart.remove(),9000);
+}
+
+setInterval(createHeart,500);
+</script>
+
+</body>
+</html>
